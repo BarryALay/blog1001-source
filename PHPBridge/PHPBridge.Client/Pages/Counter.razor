@@ -1,0 +1,40 @@
+﻿@page "/counter"
+@inject ServerRequestService ServerRequest
+
+<PageTitle>Counter</PageTitle>
+
+<h1>Counter</h1>
+
+<p role="status">Current count: @currentCount, last action: @lastAction</p>
+
+<button class="btn btn-primary" @onclick="IncrementCount">Click me to increment</button>
+<button class="btn btn-primary" @onclick="DecrementCount">Click me to decrement</button>
+
+@code {
+    private int currentCount = 0;
+    private CounterData? data;
+    private string lastAction = "unknown";
+
+    protected override async Task OnInitializedAsync()
+    {
+        data = await ServerRequest.GetCounterData();
+        currentCount = data?.Count ?? -1;
+        lastAction = data?.Action ?? "unknown";
+    }
+
+    private async Task IncrementCount()
+    {
+        data = await ServerRequest.IncrementCounter();
+        currentCount = data?.Count ?? -1;
+        lastAction = data?.Action ?? "failed to increment";
+        await InvokeAsync(StateHasChanged);
+    }
+
+    private async Task DecrementCount()
+    {
+        data = await ServerRequest.DecrementCounter();
+        currentCount = data?.Count ?? -1;
+        lastAction = data?.Action ?? "failed to decrement";
+        await InvokeAsync(StateHasChanged);
+    }
+}

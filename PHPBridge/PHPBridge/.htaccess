@@ -1,0 +1,6 @@
+RewriteEngine on
+RewriteRule ^([^/]+)/([^/]+)/([^/]+)/([^/]+)/([^/]+)/?$ proxy.php?level1=$1&level2=$2&level3=$3&level4=$4&level5=$5 [L,QSA]
+RewriteRule ^([^/]+)/([^/]+)/([^/]+)/([^/]+)/?$ proxy.php?level1=$1&level2=$2&level3=$3&level4=$4 [L,QSA]
+RewriteRule ^([^/]+)/([^/]+)/([^/]+)/?$ proxy.php?level1=$1&level2=$2&level3=$3 [L,QSA]
+RewriteRule ^([^/]+)/([^/]+)/?$ proxy.php?level1=$1&level2=$2 [L,QSA]
+RewriteRule ^([^/]+.css)$ proxy.php?level1=$1 [L,QSA]
